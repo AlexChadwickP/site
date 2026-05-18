@@ -1,0 +1,188 @@
+---
+import Base from '../layouts/Base.astro';
+
+const links = [
+  {
+    label: 'Git',
+    href: 'https://git.alexchadwick.com',
+    note: 'Self-hosted Forgejo',
+  },
+  {
+    label: 'Email',
+    href: 'mailto:alex@alexchadwick.com',
+    note: 'alex@alexchadwick.com',
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://linkedin.com/in/alexchadwick',
+    note: null,
+  },
+];
+---
+
+<Base>
+  <main>
+
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Alex Chadwick</h1>
+      <p class="tagline">Building things at the intersection of technology and business.</p>
+    </section>
+
+    <!-- About -->
+    <section class="about">
+      <h2>About</h2>
+      <p>
+        I work at the intersection of technology and business — shipping products, running
+        infrastructure, and thinking hard about how software creates real-world value. I believe
+        in owning your stack where it matters, keeping things simple, and building for the long
+        term. Currently based in [location placeholder].
+      </p>
+      <p>
+        When I'm not in front of a terminal I'm [placeholder — hobbies, interests, etc.].
+      </p>
+    </section>
+
+    <!-- Links -->
+    <section class="links">
+      <h2>Links</h2>
+      <ul>
+        {links.map(({ label, href, note }) => (
+          <li>
+            <a href={href} rel="noopener noreferrer">
+              {label}
+            </a>
+            {note && <span class="note">{note}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>&copy; {new Date().getFullYear()} Alex Chadwick</span>
+  </footer>
+</Base>
+
+<style>
+  main {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+
+  /* Hero */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  h1 {
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--color-text);
+  }
+
+  .tagline {
+    font-size: 1.1rem;
+    color: var(--color-muted);
+    max-width: 44ch;
+  }
+
+  /* Sections */
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  h2 {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  p {
+    color: var(--color-text);
+    max-width: 60ch;
+  }
+
+  p + p {
+    margin-top: var(--space-xs);
+  }
+
+  /* Links */
+  .links ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .links li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-sm);
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .links li:first-child {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .links a {
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--color-text);
+    transition: color var(--transition);
+    min-width: 6ch;
+  }
+
+  .links a:hover {
+    color: var(--color-accent);
+    opacity: 1;
+  }
+
+  .note {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+  }
+
+  /* Footer */
+  footer {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-md) var(--space-md) var(--space-lg);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-muted);
+    font-size: 0.8rem;
+  }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    main {
+      padding: var(--space-lg) var(--space-sm);
+      gap: var(--space-lg);
+    }
+
+    footer {
+      padding: var(--space-md) var(--space-sm) var(--space-lg);
+    }
+
+    .links li {
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+  }
+</style>
