@@ -1,0 +1,218 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map(post => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+---
+
+<Base title={`${post.data.title} — Alex Chadwick`} description={post.data.description}>
+  <div class="page">
+    <main>
+
+      <article>
+        <header>
+          <a href="/blog" class="back">← Blog</a>
+          <h1>{post.data.title}</h1>
+          <div class="post-meta">
+            <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+            {post.data.tags.length > 0 && (
+              <ul class="tags" role="list">
+                {post.data.tags.map(tag => <li>{tag}</li>)}
+              </ul>
+            )}
+          </div>
+        </header>
+
+        <div class="prose">
+          <Content />
+        </div>
+      </article>
+
+    </main>
+
+    <footer>
+      <span>&copy; {new Date().getFullYear()} Alex Chadwick</span>
+    </footer>
+  </div>
+</Base>
+
+<style>
+  .page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  main {
+    flex: 1;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-md);
+    width: 100%;
+  }
+
+  footer {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    width: 100%;
+    padding: var(--space-md) var(--space-md) var(--space-lg);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-muted);
+    font-size: 0.8rem;
+  }
+
+  /* Article header */
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: calc(var(--space-md) * 1.5);
+  }
+
+  .back {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-muted);
+    letter-spacing: 0.03em;
+    transition: color var(--transition);
+  }
+
+  .back:hover {
+    color: var(--color-accent);
+    opacity: 1;
+  }
+
+  h1 {
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--color-text);
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  time {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--color-muted);
+    letter-spacing: 0.03em;
+  }
+
+  .tags {
+    list-style: none;
+    display: flex;
+    gap: 0.3rem;
+    flex-wrap: wrap;
+  }
+
+  .tags li {
+    font-family: var(--font-mono);
+    font-size: 0.63rem;
+    color: var(--color-muted);
+    letter-spacing: 0.04em;
+    padding: 0.1rem 0.38rem;
+    border: 1px solid var(--color-border);
+  }
+
+  /* Prose content */
+  .prose {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .prose :global(p) {
+    color: var(--color-text);
+    opacity: 0.82;
+    max-width: 64ch;
+    line-height: 1.75;
+    font-size: 0.95rem;
+  }
+
+  .prose :global(h2) {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-top: calc(var(--space-md) * 0.75);
+    margin-bottom: 0.25rem;
+  }
+
+  .prose :global(h3) {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-text);
+    margin-top: var(--space-sm);
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .prose :global(li) {
+    color: var(--color-text);
+    opacity: 0.82;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    max-width: 62ch;
+  }
+
+  .prose :global(strong) {
+    font-weight: 500;
+    color: var(--color-text);
+    opacity: 1;
+  }
+
+  .prose :global(a) {
+    color: var(--color-accent);
+  }
+
+  .prose :global(blockquote) {
+    border-left: 1px solid var(--color-accent);
+    padding-left: 1.2rem;
+    color: var(--color-muted);
+    font-style: italic;
+  }
+
+  .prose :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    color: var(--color-accent);
+    background: var(--color-surface);
+    padding: 0.1em 0.35em;
+  }
+
+  @media (max-width: 600px) {
+    main {
+      padding: var(--space-lg) var(--space-sm);
+    }
+
+    footer {
+      padding: var(--space-md) var(--space-sm) var(--space-lg);
+    }
+  }
+</style>

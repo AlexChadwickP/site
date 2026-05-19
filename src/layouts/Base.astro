@@ -26,6 +26,45 @@ const {
     <script defer src="https://analytics.alexchadwick.com/script.js" data-website-id="244333d9-1b70-4955-9803-c880afb6e737"></script>
   </head>
   <body>
+    <nav>
+      <a href="/" class="nav-home">Alex Chadwick</a>
+      <a href="/blog">Blog</a>
+    </nav>
     <slot />
   </body>
 </html>
+
+<style>
+  nav {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    width: 100%;
+    padding: var(--space-sm) var(--space-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  nav a {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-muted);
+    letter-spacing: 0.03em;
+    transition: color var(--transition);
+  }
+
+  nav a:hover {
+    color: var(--color-text);
+    opacity: 1;
+  }
+
+  .nav-home {
+    font-weight: 500;
+  }
+
+  @media (max-width: 600px) {
+    nav {
+      padding: var(--space-sm) var(--space-xs);
+    }
+  }
+</style>

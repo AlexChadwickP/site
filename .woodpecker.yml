@@ -1,0 +1,15 @@
+steps:
+  - name: build
+    image: node:20-alpine
+    commands:
+      - npm ci
+      - npm run build
+
+  - name: deploy
+    image: alpine
+    commands:
+      - cp -r dist/* /var/www/alexchadwick.com/
+    volumes:
+      - /var/www/alexchadwick.com:/var/www/alexchadwick.com
+    when:
+      branch: main
