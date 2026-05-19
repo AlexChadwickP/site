@@ -1,8 +1,8 @@
 ---
 title: "My take on error handling"
 description: "I've always struggled with error handling. I've made it a priority lately and have some thoughts about it..."
-pubDate: 2025-05-19
-draft: true
+pubDate: 2026-05-19
+draft: false
 tags: ["Error Handling", "Software Engineering", "Craft"]
 ---
 

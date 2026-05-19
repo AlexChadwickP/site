@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 
-const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const allPosts = await getCollection('blog', ({ data }) => import.meta.env.PROD ? !data.draft : true);
 const posts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 function formatDate(date: Date) {
@@ -31,6 +31,7 @@ function formatDate(date: Date) {
                 <a href={`/blog/${post.id}`} class="post-link">
                   <div class="post-header">
                     <span class="post-title">{post.data.title}</span>
+                    {post.data.draft && <span class="draft-badge">draft</span>}
                     <ul class="post-tags" role="list">
                       {post.data.tags.map(tag => <li>{tag}</li>)}
                     </ul>
@@ -167,6 +168,17 @@ function formatDate(date: Date) {
     letter-spacing: 0.04em;
     padding: 0.1rem 0.38rem;
     border: 1px solid var(--color-border);
+  }
+
+  .draft-badge {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    padding: 0.1rem 0.38rem;
+    opacity: 0.6;
   }
 
   .post-meta {
