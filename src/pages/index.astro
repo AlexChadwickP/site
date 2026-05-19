@@ -1,175 +1,408 @@
 ---
 import Base from '../layouts/Base.astro';
 
+const stack = [
+  'TypeScript', 'React', 'Next.js',
+  'Flutter', 'Dart', 'Capacitor',
+  'C#', '.NET', 'C++', 'Qt',
+  'Rust', 'Azure', 'Docker',
+  'Neovim', 'zsh',
+];
+
+const projects = [
+  {
+    name: 'Notable',
+    description: 'Lightweight note-taking app with a local SQLite backend. My personal alternative to Notion — fast, offline, no subscriptions.',
+    tags: ['C++', 'Qt', 'SQLite'],
+    href: null,
+  },
+  {
+    name: 'Bitbucket MCP Server',
+    description: 'Custom Model Context Protocol server for Bitbucket, written in Bun/TypeScript. Enables AI-assisted code review and PR workflows.',
+    tags: ['TypeScript', 'Bun', 'MCP'],
+    href: null,
+  },
+  {
+    name: 'Azure Container Apps Migration',
+    description: 'Full infrastructure migration from App Services to Container Apps with an OpenTelemetry + Application Insights observability stack throughout.',
+    tags: ['Azure', 'OpenTelemetry', 'Infrastructure'],
+    href: null,
+  },
+  {
+    name: 'X-Plane Cascading Autopilot',
+    description: 'Cascading autopilot system for X-Plane 12. Core flight control logic in C++, with a Rust layer handling data pipeline and plugin communication.',
+    tags: ['C++', 'Rust', 'X-Plane'],
+    href: null,
+  },
+  {
+    name: 'MLKit Barcode Scanner',
+    description: 'Capacitor-based mobile app with offline-first architecture and MLKit barcode scanning for warehouse inventory workflows.',
+    tags: ['Capacitor', 'TypeScript', 'MLKit'],
+    href: null,
+  },
+];
+
 const links = [
-  {
-    label: 'Git',
-    href: 'https://git.alexchadwick.com',
-    note: 'Self-hosted Forgejo',
-  },
-  {
-    label: 'Email',
-    href: 'mailto:alex@alexchadwick.com',
-    note: 'alex@alexchadwick.com',
-  },
-  {
-    label: 'LinkedIn',
-    href: 'https://linkedin.com/in/alexchadwick',
-    note: null,
-  },
+  { label: 'Git',      href: 'https://git.alexchadwick.com',                note: 'Self-hosted Forgejo' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/alexchadwickp/', note: null },
 ];
 ---
 
 <Base>
-  <main>
+  <div class="page">
+    <main>
 
-    <!-- Hero -->
-    <section class="hero">
-      <h1>Alex Chadwick</h1>
-      <p class="tagline">Building things at the intersection of technology and business.</p>
-    </section>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-content">
+          <h1>Alex Chadwick</h1>
+          <p class="tagline">I write the code, ship the infrastructure, and talk to the client.</p>
+          <p class="meta">
+            <span>Senior Software Engineer</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>Cambridge, UK</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href="https://thefusionworks.com" rel="noopener noreferrer">The Fusion Works</a>
+          </p>
+        </div>
+      </section>
 
-    <!-- About -->
-    <section class="about">
-      <h2>About</h2>
-      <p>
-        I work at the intersection of technology and business — shipping products, running
-        infrastructure, and thinking hard about how software creates real-world value. I believe
-        in owning your stack where it matters, keeping things simple, and building for the long
-        term. Currently based in [location placeholder].
-      </p>
-      <p>
-        When I'm not in front of a terminal I'm [placeholder — hobbies, interests, etc.].
-      </p>
-    </section>
+      <!-- About -->
+      <section>
+        <h2 class="label">About</h2>
+        <div class="prose">
+          <p>
+            I'm a Senior Software Engineer in my early twenties at <a href="https://thefusionworks.com" rel="noopener noreferrer">The Fusion Works</a>,
+            a small digital agency. I lead technical delivery across client projects — infrastructure,
+            CI/CD, the lot — and I'm usually the one on the client call too.
+          </p>
+          <p>
+            I favour type-safe error handling over exceptions, dislike over-abstraction, and write
+            code that reads clearly without needing a comment to explain it. I self-host where it
+            makes sense, run my own git server on Hetzner, and have an AZ-104 cert in progress.
+          </p>
+          <p>
+            Away from the terminal: X-Plane 12, Formula 1, and an embarrassing number of
+            hours in Factorio, Stellaris, and HOI4.
+          </p>
+        </div>
+      </section>
 
-    <!-- Links -->
-    <section class="links">
-      <h2>Links</h2>
-      <ul>
-        {links.map(({ label, href, note }) => (
-          <li>
-            <a href={href} rel="noopener noreferrer">
-              {label}
-            </a>
-            {note && <span class="note">{note}</span>}
-          </li>
-        ))}
-      </ul>
-    </section>
+      <!-- Stack -->
+      <section>
+        <h2 class="label">Stack</h2>
+        <ul class="stack-list" role="list">
+          {stack.map(item => (
+            <li class="chip">{item}</li>
+          ))}
+        </ul>
+      </section>
 
-  </main>
+      <!-- Projects -->
+      <section>
+        <h2 class="label">Selected work</h2>
+        <ul class="projects" role="list">
+          {projects.map(({ name, description, tags, href }) => (
+            <li class="project">
+              <div class="project-header">
+                <span class="project-name">
+                  {href
+                    ? <a href={href} rel="noopener noreferrer">{name}</a>
+                    : name
+                  }
+                </span>
+                <ul class="project-tags" role="list">
+                  {tags.map(tag => <li>{tag}</li>)}
+                </ul>
+              </div>
+              <p class="project-desc">{description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-  <footer>
-    <span>&copy; {new Date().getFullYear()} Alex Chadwick</span>
-  </footer>
+      <!-- Links -->
+      <section>
+        <h2 class="label">Links</h2>
+        <ul class="links-list" role="list">
+          {links.map(({ label, href, note }) => (
+            <li>
+              <a href={href} rel="noopener noreferrer" class="link-label">{label}</a>
+              {note && <span class="link-note">{note}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+    </main>
+
+    <footer>
+      <span>&copy; {new Date().getFullYear()} Alex Chadwick</span>
+    </footer>
+  </div>
 </Base>
 
 <style>
+  /* Page shell */
+  .page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
   main {
+    flex: 1;
     max-width: var(--max-width);
     margin: 0 auto;
     padding: var(--space-xl) var(--space-md);
+    width: 100%;
     display: flex;
     flex-direction: column;
-    gap: var(--space-xl);
+    gap: calc(var(--space-xl) * 0.8);
   }
 
-  /* Hero */
-  .hero {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-  }
-
-  h1 {
-    font-size: clamp(2rem, 6vw, 3rem);
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    color: var(--color-text);
-  }
-
-  .tagline {
-    font-size: 1.1rem;
-    color: var(--color-muted);
-    max-width: 44ch;
-  }
-
-  /* Sections */
-  section {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-  }
-
-  h2 {
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-  }
-
-  p {
-    color: var(--color-text);
-    max-width: 60ch;
-  }
-
-  p + p {
-    margin-top: var(--space-xs);
-  }
-
-  /* Links */
-  .links ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .links li {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-sm);
-    padding: 0.6rem 0;
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .links li:first-child {
-    border-top: 1px solid var(--color-border);
-  }
-
-  .links a {
-    font-weight: 500;
-    font-size: 1rem;
-    color: var(--color-text);
-    transition: color var(--transition);
-    min-width: 6ch;
-  }
-
-  .links a:hover {
-    color: var(--color-accent);
-    opacity: 1;
-  }
-
-  .note {
-    font-size: 0.85rem;
-    color: var(--color-muted);
-    font-family: var(--font-mono);
-  }
-
-  /* Footer */
   footer {
     max-width: var(--max-width);
     margin: 0 auto;
+    width: 100%;
     padding: var(--space-md) var(--space-md) var(--space-lg);
     border-top: 1px solid var(--color-border);
     color: var(--color-muted);
     font-size: 0.8rem;
   }
 
-  /* Mobile */
+  /* Section label */
+  .label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 1rem;
+  }
+
+  section {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -80px;
+    left: -60px;
+    width: 480px;
+    height: 360px;
+    background: radial-gradient(ellipse at top left, rgba(200, 169, 126, 0.09) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 7vw, 3.6rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.0;
+    color: var(--color-text);
+  }
+
+  .tagline {
+    font-size: 1.05rem;
+    color: var(--color-muted);
+    max-width: 46ch;
+    line-height: 1.55;
+  }
+
+  .tagline::after {
+    content: '_';
+    color: var(--color-accent);
+    animation: blink 1.1s step-end infinite;
+    margin-left: 1px;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-muted);
+    flex-wrap: wrap;
+  }
+
+  .meta a {
+    color: var(--color-muted);
+    transition: color var(--transition);
+  }
+
+  .meta a:hover {
+    color: var(--color-accent);
+    opacity: 1;
+  }
+
+  .sep {
+    color: var(--color-border);
+    user-select: none;
+  }
+
+  /* ── About ── */
+  .prose {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .prose p {
+    color: var(--color-text);
+    opacity: 0.82;
+    max-width: 62ch;
+  }
+
+  /* ── Stack ── */
+  .stack-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.22rem 0.55rem;
+    border: 1px solid var(--color-border);
+    color: var(--color-muted);
+    letter-spacing: 0.03em;
+    transition: border-color var(--transition), color var(--transition);
+    cursor: default;
+  }
+
+  .chip:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  /* ── Projects ── */
+  .projects {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .project {
+    padding: 1.1rem 0 1.1rem 1.2rem;
+    border-left: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    transition: border-color var(--transition);
+  }
+
+  .project:hover {
+    border-left-color: var(--color-accent);
+  }
+
+  .project-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .project-name {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--color-text);
+  }
+
+  .project-name a {
+    color: var(--color-text);
+  }
+
+  .project-name a:hover {
+    color: var(--color-accent);
+    opacity: 1;
+  }
+
+  .project-tags {
+    list-style: none;
+    display: flex;
+    gap: 0.3rem;
+    flex-wrap: wrap;
+  }
+
+  .project-tags li {
+    font-family: var(--font-mono);
+    font-size: 0.63rem;
+    color: var(--color-muted);
+    letter-spacing: 0.04em;
+    padding: 0.1rem 0.38rem;
+    border: 1px solid var(--color-border);
+  }
+
+  .project-desc {
+    font-size: 0.855rem;
+    color: var(--color-muted);
+    max-width: 58ch;
+    line-height: 1.6;
+  }
+
+  /* ── Links ── */
+  .links-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .links-list li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-sm);
+    padding: 0.62rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .links-list li:first-child {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .link-label {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--color-text);
+    min-width: 7ch;
+    transition: color var(--transition);
+  }
+
+  .link-label:hover {
+    color: var(--color-accent);
+    opacity: 1;
+  }
+
+  .link-note {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-muted);
+  }
+
+  /* ── Mobile ── */
   @media (max-width: 600px) {
     main {
       padding: var(--space-lg) var(--space-sm);
@@ -180,9 +413,19 @@ const links = [
       padding: var(--space-md) var(--space-sm) var(--space-lg);
     }
 
-    .links li {
+    .hero-glow {
+      display: none;
+    }
+
+    .links-list li {
       flex-direction: column;
-      gap: 0.2rem;
+      gap: 0.15rem;
+    }
+
+    .project-header {
+      flex-direction: column;
+      gap: 0.35rem;
+      align-items: flex-start;
     }
   }
 </style>

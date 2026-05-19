@@ -38,6 +38,7 @@ html {
 
 body {
   background-color: var(--color-bg);
+  background-image: radial-gradient(ellipse 80% 40% at 50% -5%, rgba(200, 169, 126, 0.06) 0%, transparent 100%);
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: 1rem;
